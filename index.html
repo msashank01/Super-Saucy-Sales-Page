@@ -468,9 +468,15 @@
     }
     .hero-sub {
       font-size: clamp(15px, 1.5vw, 18px);
-      color: var(--muted); max-width: 600px; margin-bottom: 36px; line-height: 1.75;
+      color: var(--muted); max-width: none; margin-bottom: 36px; line-height: 1.75;
       opacity: 0;
       animation: fade-up .7s cubic-bezier(.22,1,.36,1) .75s forwards;
+    }
+    .hero-sub .hs-line { white-space: nowrap; }
+    @media (max-width: 560px) {
+      .hero-sub { max-width: 340px; }
+      .hero-sub .hs-line { white-space: normal; }
+      .hero-sub br { display: none; }
     }
 
     .hero-cta {
@@ -1131,7 +1137,7 @@
   </h1>
 
   <p class="hero-sub">
-    Strategic video editing for creators and businesses.<br>Focused on storytelling, retention, and growth.
+    <span class="hs-line">Strategic video editing for creators and businesses.</span><br><span class="hs-line">Focused on storytelling, retention, and growth.</span>
   </p>
 
   <div class="hero-cta">
