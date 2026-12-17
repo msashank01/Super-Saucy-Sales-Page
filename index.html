@@ -1351,9 +1351,25 @@
             + '<p class="rev-quote">"' + esc(r.quote) + '"</p>'
             + '</div>';
         }
-        function fill(el, arr) { var h = arr.map(card).join(''); el.innerHTML = h + h; }
-        fill(document.getElementById('t-row1'), reviews.slice(0, 4));
-        fill(document.getElementById('t-row2'), reviews.slice(4));
+        // Repeat each set enough times that one loop half always exceeds the
+        // viewport, then duplicate it so the -50% scroll is perfectly seamless.
+        function fill(el, arr) {
+          var one = arr.map(card).join('');
+          var perHalf = Math.max(2, Math.ceil((window.innerWidth + 400) / (arr.length * 300)));
+          var half = '';
+          for (var i = 0; i < perHalf; i++) half += one;
+          el.innerHTML = half + half;
+        }
+        var row1 = reviews.slice(0, 4), row2 = reviews.slice(4);
+        function render() {
+          fill(document.getElementById('t-row1'), row1);
+          fill(document.getElementById('t-row2'), row2);
+        }
+        render();
+        var rz;
+        window.addEventListener('resize', function () {
+          clearTimeout(rz); rz = setTimeout(render, 250);
+        });
       })();
     </script>
     <div class="icta" style="padding-top:60px; padding-bottom:0;">
