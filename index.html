@@ -882,6 +882,43 @@
     .t-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,.15); flex-shrink: 0; }
     .t-author { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .t-role   { font-size: 12px; color: rgba(226,232,240,.4); margin-top: 3px; }
+
+    /* ===== Client reviews marquee (two auto-scrolling rows) ===== */
+    .t-marquee {
+      position: relative; overflow: hidden;
+      width: 100vw; margin-left: calc(-50vw + 50%);
+      padding: 6px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    }
+    .t-row { display: flex; gap: 22px; width: max-content; will-change: transform; }
+    .t-row + .t-row { margin-top: 22px; }
+    .t-track1 { animation: t-scroll-left 55s linear infinite; }
+    .t-track2 { animation: t-scroll-right 55s linear infinite; }
+    .t-marquee:hover .t-row { animation-play-state: paused; }
+    @keyframes t-scroll-left  { from { transform: translateX(0); }      to { transform: translateX(-50%); } }
+    @keyframes t-scroll-right { from { transform: translateX(-50%); }   to { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .t-row { animation: none; } }
+
+    .rev-card {
+      flex: 0 0 auto; width: 370px;
+      background: linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(99,102,241,.05) 100%);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px; padding: 22px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .rev-head { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+    .rev-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      border: 1px solid rgba(255,255,255,.15); flex: 0 0 auto; }
+    .rev-name { font-size: 14.5px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: 6px; }
+    .rev-verified { color: #22C55E; flex: 0 0 auto; }
+    .rev-sub { font-size: 12px; color: rgba(226,232,240,.45); margin-top: 3px; }
+    .rev-stars { color: #F59E0B; font-size: 13px; letter-spacing: 2px; margin-bottom: 11px; }
+    .rev-quote { font-size: 14px; line-height: 1.65; color: rgba(226,232,240,.8); font-style: italic;
+      display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    @media (max-width: 560px) { .rev-card { width: 300px; } }
+
     .t-btn {
       flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
       background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
@@ -1286,122 +1323,38 @@
       <span class="s-tag">Client Testimonials</span>
       <h2 class="s-title">How <span style="position:relative;display:inline-block;"><span class="hl-box" style="position:absolute;inset:0px -3px;background:rgba(99,102,241,.3);border-radius:4px;box-shadow:0 0 18px rgba(99,102,241,.35);border:1px solid rgba(99,102,241,.5);"></span><span style="position:relative;background:linear-gradient(135deg,#6366f1 0%,#818cf8 50%,#c7d2fe 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">clients</span></span> feel.</h2>
     </div>
-    <div class="t-slider-wrap">
-      <button class="t-btn" onclick="tSlide(-1)">&#8249;</button>
-      <div class="t-stack" id="t-stack">
-
-        <!-- Ordered by subscriber count, highest first -->
-
-        <!-- Lorenzo L. — Insane Curiosity 634K -->
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-quote">"Amazing work, completed the job fast, cares about the quality of his work and great person all round. Will hire again."</p>
-          <div class="t-author-wrap">
-            <img src="insane curiosity.jpg" alt="Lorenzo L." class="t-avatar">
-            <div>
-              <div class="t-author">Lorenzo L.</div>
-              <div class="t-role">Insane Curiosity · 634K subscribers</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Timothy Sykes — 477K -->
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-quote">"Great job, pleasure to work with!"</p>
-          <div class="t-author-wrap">
-            <img src="timothy sykes.jpg" alt="Timothy Sykes" class="t-avatar">
-            <div>
-              <div class="t-author">Timothy Sykes</div>
-              <div class="t-role">477K subscribers</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sellfluence — 152K -->
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-quote">"I had a fantastic experience working with Mohan on my recent editing project. From the start, Mohan was communicative and thorough, asking the right questions to fully understand the project's needs. His editing skills and quality of his work are exceptional. He also provided valuable feedback that improved the project. Love to work with him again for sure. 👍"</p>
-          <div class="t-author-wrap">
-            <img src="sellfluence.jpg" alt="Sellfluence" class="t-avatar">
-            <div>
-              <div class="t-author">Sellfluence</div>
-              <div class="t-role">152K subscribers</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sean Frimpong — Ayehxncho Vault 72.2K -->
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-quote">"Incredible editing skills and very easy to work with. Mohan understood my vision immediately and brought it to life perfectly. Highly recommend!"</p>
-          <div class="t-author-wrap">
-            <img src="Sean Frimpong.jpg" alt="Sean Frimpong" class="t-avatar">
-            <div>
-              <div class="t-author">Sean Frimpong</div>
-              <div class="t-role">Ayehxncho Vault · 72.2K subscribers</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BarelyFocused — 66.9K -->
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-quote">"Mohan is a fantastic editor. Every revision was handled quickly and the final result was exactly what we needed. Our recent videos are performing really well!"</p>
-          <div class="t-author-wrap">
-            <img src="BarelyFocused.jpg" alt="BarelyFocused" class="t-avatar">
-            <div>
-              <div class="t-author">BarelyFocused</div>
-              <div class="t-role">66.9K subscribers</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Veeti Sairanen — The Sauna Heater 21.8K -->
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-quote">"Amazing work! Mohan delivered exactly what I envisioned and more. The quality and turnaround time were both impressive. Will definitely work together again."</p>
-          <div class="t-author-wrap">
-            <img src="Veeti.jpeg" alt="Veeti Sairanen" class="t-avatar">
-            <div>
-              <div class="t-author">Veeti Sairanen</div>
-              <div class="t-role">The Sauna Heater · 21.8K subscribers</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Brett Ottolenghi — Next Curiosity 1.09K -->
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-quote">"I will be hiring Mohan for many more videos. He has done a great job editing my videos to my specifications. He sticks with the project until it is finished. Always communicates quickly."</p>
-          <div class="t-author-wrap">
-            <img src="Brett Ottolenghi.jpeg" alt="Brett Ottolenghi" class="t-avatar">
-            <div>
-              <div class="t-author">Brett Ottolenghi</div>
-              <div class="t-role">Next Curiosity · 1.09K subscribers</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-      <button class="t-btn" onclick="tSlide(1)">&#8250;</button>
+    <div class="t-marquee">
+      <div class="t-row t-track1" id="t-row1"></div>
+      <div class="t-row t-track2" id="t-row2"></div>
     </div>
     <script>
-      var tIdx = 0;
-      function tSetClasses() {
-        var cards = document.querySelectorAll('#t-stack .t-card');
-        var n = cards.length;
-        cards.forEach(function(c) { c.className = 't-card'; });
-        cards[tIdx].className = 't-card t-active';
-        cards[(tIdx + 1) % n].className = 't-card t-behind1';
-        cards[(tIdx + 2) % n].className = 't-card t-behind2';
-      }
-      function tSlide(dir) {
-        var n = document.querySelectorAll('#t-stack .t-card').length;
-        tIdx = (tIdx + dir + n) % n;
-        tSetClasses();
-      }
-      tSetClasses();
+      (function () {
+        var reviews = [
+          { name: "Lorenzo L.",       sub: "Insane Curiosity · 634K subscribers",    img: "insane curiosity.jpg",  quote: "Amazing work, completed the job fast, cares about the quality of his work and great person all round. Will hire again." },
+          { name: "Timothy Sykes",    sub: "477K subscribers",                        img: "timothy sykes.jpg",     quote: "Great job, pleasure to work with!" },
+          { name: "Sean Frimpong",    sub: "Ayehxncho Vault · 72.2K subscribers",     img: "Sean Frimpong.jpg",     quote: "Incredible editing skills and very easy to work with. Mohan understood my vision immediately and brought it to life perfectly. Highly recommend!" },
+          { name: "Veeti Sairanen",   sub: "The Sauna Heater · 21.8K subscribers",    img: "Veeti.jpeg",            quote: "Amazing work! Mohan delivered exactly what I envisioned and more. The quality and turnaround time were both impressive. Will definitely work together again." },
+          { name: "Sellfluence",      sub: "152K subscribers",                        img: "sellfluence.jpg",       quote: "I had a fantastic experience working with Mohan. He was communicative and thorough, asking the right questions. His editing skills and the quality of his work are exceptional. Love to work with him again for sure. 👍" },
+          { name: "BarelyFocused",    sub: "66.9K subscribers",                       img: "BarelyFocused.jpg",     quote: "Mohan is a fantastic editor. Every revision was handled quickly and the final result was exactly what we needed. Our recent videos are performing really well!" },
+          { name: "Brett Ottolenghi", sub: "Next Curiosity · 1.09K subscribers",      img: "Brett Ottolenghi.jpeg", quote: "I will be hiring Mohan for many more videos. He has done a great job editing my videos to my specifications. He sticks with the project until it is finished. Always communicates quickly." }
+        ];
+        var check = '<svg class="rev-verified" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.1 14.2l-4.1-4.1 1.4-1.4 2.7 2.7 5.4-5.4 1.4 1.4-6.8 6.8z"/></svg>';
+        function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        function card(r) {
+          return '<div class="rev-card">'
+            + '<div class="rev-head">'
+            +   '<img src="' + esc(r.img) + '" alt="' + esc(r.name) + '" class="rev-avatar" loading="lazy">'
+            +   '<div><div class="rev-name">' + esc(r.name) + check + '</div>'
+            +   '<div class="rev-sub">' + esc(r.sub) + '</div></div>'
+            + '</div>'
+            + '<div class="rev-stars">★★★★★</div>'
+            + '<p class="rev-quote">"' + esc(r.quote) + '"</p>'
+            + '</div>';
+        }
+        function fill(el, arr) { var h = arr.map(card).join(''); el.innerHTML = h + h; }
+        fill(document.getElementById('t-row1'), reviews.slice(0, 4));
+        fill(document.getElementById('t-row2'), reviews.slice(4));
+      })();
     </script>
     <div class="icta" style="padding-top:60px; padding-bottom:0;">
       <a href="https://x.com/mohancuts" target="_blank" rel="noopener noreferrer" class="btn btn-lg">Hire Me</a>
